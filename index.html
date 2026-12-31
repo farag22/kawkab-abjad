@@ -453,8 +453,8 @@ a.row:hover .row__title{color:var(--teal-d)}
 .gamebox{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow-s)}
 .gamebox__bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15.5px}
 .gamebox__bar b{font-family:var(--font-display);font-size:18px}
-.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:center;padding:26px 6px;min-height:150px}
-.tray svg{width:56px;height:56px}
+.tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-content:center;padding:30px 8px;min-height:170px}
+.tray svg{width:68px;height:68px}
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .opt{font-family:var(--font-display);font-weight:800;font-size:24px;line-height:1;padding:18px 0;border-radius:16px;border:2px solid var(--line-2);background:#fff;cursor:pointer;transition:background .15s,border-color .15s}
 .opt:hover{background:var(--paper-2)}
@@ -482,7 +482,7 @@ a.story:hover{color:inherit}
 
 @media (max-width:640px){
   .opts{grid-template-columns:repeat(2,1fr)}
-  .tray svg{width:46px;height:46px}
+  .tray svg{width:56px;height:56px}
   .booklist li{grid-template-columns:auto 1fr;row-gap:6px}
   .booklist li .soon{grid-column:1 / -1}
   .row{grid-template-columns:12px 1fr;row-gap:6px}
@@ -1709,6 +1709,7 @@ window.KB = {
   var AUTHOR = KB.author;
 
   function q(s, r) { return (r || document).querySelector(s); }
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
 
   /* ---------- book cover ---------- */
@@ -1719,10 +1720,20 @@ window.KB = {
     story: ["#173A56", "#0F2B41"]
   };
   var MOTIF = {
-    coloring: '<path d="M200 300 c-40-40-40-110 0-140 40 30 40 100 0 140z" fill="#FFFDF8" opacity=".92"/><circle cx="200" cy="310" r="26" fill="#F7C172"/><path d="M200 336 v70" stroke="#FFFDF8" stroke-width="8" opacity=".8"/>',
+    coloring: '<g fill="none" stroke="#FFFDF8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M70 292 h260"/>'
+      + '<path d="M110 292 v-86 l55-46 55 46 v86 z"/><path d="M148 292 v-52 h34 v52"/>'
+      + '<path d="M300 292 v-64"/><circle cx="300" cy="196" r="36"/><circle cx="300" cy="196" r="13"/>'
+      + '<circle cx="286" cy="76" r="30"/><path d="M286 34 v-14 M286 118 v14 M244 76 h-14 M328 76 h14 M256 46 l-10-10 M316 106 l10 10 M316 46 l10-10 M256 106 l-10 10"/>'
+      + '</g>',
     letters: '<text x="200" y="330" text-anchor="middle" font-family="Baloo Bhaijaan 2, Cairo, sans-serif" font-size="190" font-weight="700" fill="#FFFDF8" opacity=".95">أ</text>',
     numbers: '<text x="200" y="330" text-anchor="middle" font-family="Baloo Bhaijaan 2, Cairo, sans-serif" font-size="200" font-weight="700" fill="#FFFDF8" opacity=".95">٣</text>',
-    story: '<circle cx="200" cy="250" r="58" fill="#FFE9B8"/><path d="M200 308 v90" stroke="#FFFDF8" stroke-width="7" opacity=".8"/>'
+    story: '<g fill="#FFFDF8" opacity=".92">'
+      + '<path d="M232 168 a66 66 0 1 0 0 132 a52 52 0 1 1 0-132z"/>'
+      + '<path d="M300 150 l7 18 18 7 -18 7 -7 18 -7-18 -18-7 18-7z"/>'
+      + '<path d="M132 250 l5 13 13 5 -13 5 -5 13 -5-13 -13-5 13-5z"/>'
+      + '<circle cx="168" cy="140" r="5"/><circle cx="318" cy="236" r="5"/>'
+      + '</g>',
   };
 
   function cover(b) {
@@ -1791,7 +1802,7 @@ window.KB = {
     return KB.stories.map(function (s) {
       return '<a class="row" href="#/story/' + s.id + '"><span class="row__dot" style="background:#12766B"></span>' +
         '<span class="row__body"><span class="row__title">' + esc(s.title) + '</span>' +
-        '<span class="row__meta">' + esc(s.tag) + ' · ' + s.minutes + ' دقايق · من ' + esc(s.age) + ' سنين</span>' +
+        '<span class="row__meta">' + esc(s.tag) + ' · ' + ar(s.minutes) + ' دقايق · من ' + esc(s.age) + ' سنين</span>' +
         '<span class="row__desc">' + esc(s.blurb) + '</span></span>' +
         '<span class="row__go" aria-hidden="true">→</span></a>';
     }).join("");
@@ -1803,7 +1814,7 @@ window.KB = {
     var card = document.querySelector('[data-story-card="' + id + '"]');
     var art = card ? card.querySelector("svg").outerHTML : "";
     var next = KB.stories[(KB.stories.indexOf(s) + 1) % KB.stories.length];
-    return '<p class="story-meta">' + esc(s.tag) + ' · ' + s.minutes + ' دقايق · من ' + esc(s.age) + ' سنين</p>' +
+    return '<p class="story-meta">' + esc(s.tag) + ' · ' + ar(s.minutes) + ' دقايق · من ' + esc(s.age) + ' سنين</p>' +
       '<h1 class="page__title">' + esc(s.title) + '</h1>' +
       '<figure class="story-hero">' + art + '</figure>' +
       '<div class="prose">' + s.body.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '</div>' +
@@ -1828,7 +1839,7 @@ window.KB = {
           '<span class="row__desc">' + esc(g.blurb) + '</span></span></div>';
       }
       return '<a class="row" href="#/games/' + g.id + '"><span class="row__dot" style="background:#DD6440"></span><span class="row__body">' +
-        '<span class="row__title">' + esc(g.title) + '</span><span class="row__meta">' + esc(g.tag) + ' · ' + g.minutes + ' دقايق · شغّالة</span>' +
+        '<span class="row__title">' + esc(g.title) + '</span><span class="row__meta">' + esc(g.tag) + ' · ' + ar(g.minutes) + ' دقايق · شغّالة</span>' +
         '<span class="row__desc">' + esc(g.blurb) + '</span></span><span class="row__go" aria-hidden="true">→</span></a>';
     }).join("");
   }
@@ -1842,7 +1853,7 @@ window.KB = {
         '<p class="book__desc">' + esc(b.blurb) + '</p>' +
         '<p class="book__author">' + esc(AUTHOR) + '</p>' +
         (ready
-          ? '<button class="btn btn--sm" type="button" data-book="' + b.id + '">نزّل PDF (' + b.pages + ' صفحات)</button>'
+          ? '<button class="btn btn--sm" type="button" data-book="' + b.id + '">نزّل PDF (' + ar(b.pages) + ' صفحات)</button>'
           : '<span class="soon">قريبًا</span>') +
         '</div></article>';
     }).join("");
@@ -1949,9 +1960,10 @@ window.KB = {
     if (key === "count") startGame();
   }
   window.addEventListener("hashchange", route);
-  route();
 
   /* ---------------- counting game ---------------- */
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+
   var game = {
     el: null, tray: null, opts: null, fb: null, scoreEl: null, roundEl: null,
     score: 0, round: 0, answer: 0, locked: false, total: 8
@@ -1986,7 +1998,7 @@ window.KB = {
     if (game.round >= game.total) {
       game.tray.innerHTML = "";
       game.opts.innerHTML = "";
-      game.fb.textContent = "خلصت اللعبة! نتيجتك " + game.score + " من " + game.total + ". جامد!";
+      game.fb.textContent = "خلصت اللعبة! نتيجتك " + ar(game.score) + " من " + ar(game.total) + ". جامد!";
       game.fb.className = "fb is-good";
       return;
     }
@@ -2008,13 +2020,13 @@ window.KB = {
     }
     var list = Object.keys(choices).map(Number).sort(function () { return Math.random() - 0.5; });
     game.opts.innerHTML = list.map(function (v) {
-      return '<button type="button" class="opt" data-n="' + v + '">' + v + "</button>";
+      return '<button type="button" class="opt" data-n="' + v + '">' + ar(v) + "</button>";
     }).join("");
 
     game.fb.textContent = "عدّ الفواكه واختار الرقم الصح.";
     game.fb.className = "fb";
-    game.scoreEl.textContent = game.score;
-    game.roundEl.textContent = game.round + " / " + game.total;
+    game.scoreEl.textContent = ar(game.score);
+    game.roundEl.textContent = ar(game.round) + " / " + ar(game.total);
   }
 
   function pick(n) {
@@ -2027,7 +2039,7 @@ window.KB = {
     });
     if (n === game.answer) {
       game.score++;
-      game.fb.textContent = "صح! فيه " + game.answer + " فعلاً.";
+      game.fb.textContent = "صح! فيه " + ar(game.answer) + " فعلاً.";
       game.fb.className = "fb is-good";
     } else {
       game.fb.textContent = "لأ، العدد الصح " + game.answer + ". جرّب اللي بعده.";
@@ -2157,6 +2169,8 @@ window.KB = {
     buildPdf(pages, "kawkab-abjad-" + which + ".pdf");
     setTimeout(function () { btn.classList.remove("is-busy"); btn.textContent = label; }, 5000);
   });
+
+  route();
 })();
 
 </script>
