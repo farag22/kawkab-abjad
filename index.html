@@ -501,6 +501,34 @@ a.story:hover{color:inherit}
 @media(min-width:640px){.books{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.books{grid-template-columns:repeat(3,1fr)}}
 
+/* ---------- library filters ---------- */
+.lib-bar{margin:6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chip{border:1px solid #DCD4C4;background:#FFFDF8;border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;line-height:1.4;cursor:pointer;color:#1B2A33}
+.chip:hover{border-color:#0E534C}
+.chip.is-on{background:#0E534C;color:#FFFDF8;border-color:#0E534C}
+.search{width:100%;max-width:420px;border:1px solid #DCD4C4;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:#FFFDF8;color:#1B2A33}
+.search:focus{outline:2px solid #0E534C;outline-offset:1px}
+.lib-count{color:#5A6A73;margin:4px 0 18px}
+
+/* ---------- single book ---------- */
+.book-hero{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:36px;align-items:start;margin-top:8px}
+.book-hero__cover svg{width:100%;height:auto;border-radius:16px;box-shadow:0 14px 30px rgba(15,43,65,.18)}
+.book-facts{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:10px}
+.book-facts li{background:#F1EFE6;border-radius:999px;padding:6px 14px;font-size:15px;color:#2A3B45}
+.pages-strip{display:flex;gap:14px;overflow-x:auto;padding:10px 0 4px}
+.pages-strip svg{width:160px;height:auto;border:1px solid #E6DFD0;border-radius:10px;background:#fff}
+@media(max-width:820px){.book-hero{grid-template-columns:1fr;gap:22px}}
+
+/* ---------- coloring sheets ---------- */
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:8px}
+.sheet{border:1px solid #E6DFD0;border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.sheet__art{background:#FFFDF8;padding:12px}
+.sheet__art svg{width:100%;height:auto;display:block}
+.sheet__body{padding:14px 16px 18px}
+.sheet__title{font-size:20px;margin:0 0 6px}
+.sheet__body .btn{margin-top:10px}
+
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -575,11 +603,11 @@ a.story:hover{color:inherit}
 
     <nav class="main-nav" aria-label="التنقل الرئيسي">
       <ul>
-        <li><a href="#/topics">المواضيع</a></li>
         <li><a href="#/stories">القصص</a></li>
+        <li><a href="#/books">الكتب</a></li>
+        <li><a href="#/coloring">التلوين</a></li>
         <li><a href="#/games">الألعاب</a></li>
         <li><a href="#/parents">لأولياء الأمور</a></li>
-        <li><a href="#/books">التطبيق</a></li>
       </ul>
     </nav>
 
@@ -1349,9 +1377,9 @@ a.story:hover{color:inherit}
 <section class="section page" data-view="stories" hidden>
   <div class="wrap">
     <a class="back" href="#/">→ الرئيسية</a>
-    <h1 class="page__title">قصص مصوّرة</h1>
-    <p class="lead">قصص قصيرة بالعربي الفصيح، كل واحدة بتخلص في جلسة واحدة، وفي آخرها سؤالين تتكلموا فيهم.</p>
-    <div class="rows" data-render="stories"></div>
+    <h1 class="page__title">مكتبة القصص</h1>
+    <p class="lead">قصص قصيرة بالعربي الفصيح، مصنّفة بالسن والنوع. كل قصة صفحة كاملة، وفي آخرها أسئلة تتكلموا فيها.</p>
+    <div data-render="stories"></div>
   </div>
 </section>
 
@@ -1459,6 +1487,22 @@ a.story:hover{color:inherit}
   </div>
 </section>
 
+<section class="section page" data-view="book" hidden>
+  <div class="wrap">
+    <a class="back" href="#/books">→ كل الكتب</a>
+    <div data-render="book"></div>
+  </div>
+</section>
+
+<section class="section page" data-view="coloring" hidden>
+  <div class="wrap">
+    <a class="back" href="#/">→ الرئيسية</a>
+    <h1 class="page__title">أوراق تلوين</h1>
+    <p class="lead">كل ورقة صفحة واحدة مقاس A4، بخطوط سميكة تناسب إيد الطفل، وتتحمّل PDF للطباعة من غير حساب.</p>
+    <div class="sheet-grid" data-render="coloring"></div>
+  </div>
+</section>
+
 </main>
 
 <!-- ============ footer ============ -->
@@ -1481,10 +1525,10 @@ a.story:hover{color:inherit}
       <div class="footer-col">
         <h4>الموقع</h4>
         <ul>
-          <li><a href="#/topics">المواضيع</a></li>
           <li><a href="#/stories">القصص</a></li>
+          <li><a href="#/books">الكتب</a></li>
+          <li><a href="#/coloring">التلوين</a></li>
           <li><a href="#/games">الألعاب</a></li>
-          <li><a href="#/stories">مغامرة الأسبوع</a></li>
         </ul>
       </div>
 
@@ -1617,9 +1661,17 @@ window.KB = {
   author: "إعداد م/ فرج السيد",
   year: "٢٠٢٦",
 
+
+  sheets: [
+    { id: "flower", title: "زهرة", shape: 0 },
+    { id: "butterfly", title: "فراشة", shape: 1 },
+    { id: "star", title: "نجمة", shape: 2 },
+    { id: "house", title: "بيت", shape: 3 }
+  ],
+
   stories: [
     {
-      id: "salma", title: "سلمى وبالون النجوم", tag: "خيال", minutes: 7, age: "٤+", art: "salma",
+      id: "salma", title: "سلمى وبالون النجوم", tag: "خيال", ageBand: "3-5", minutes: 7, age: "٤+", art: "salma",
       blurb: "سلمى بتطير ببالون ورق، وتلاقي نجمة صغيرة تايهة عايزة ترجع مكانها.",
       body: [
         "في آخر بيت في الشارع، كانت سلمى قاعدة على السطوح، وبتحكي مع القمر. قالت له: «أنا نفسي أشوف النجوم قريّبة.»",
@@ -1631,7 +1683,7 @@ window.KB = {
       questions: ["ليه النجمة الصغيرة كانت تايهة؟", "لو لقيت حاجة تايهة، هتعمل إيه؟"]
     },
     {
-      id: "bondoq", title: "بندق والضوء الصغير", tag: "مغامرة", minutes: 6, age: "٥+", art: "bondoq",
+      id: "bondoq", title: "بندق والضوء الصغير", tag: "مغامرة", ageBand: "6-8", minutes: 6, age: "٥+", art: "bondoq",
       blurb: "بندق بيلاقي برطمان فيه ضوء، وبيحاول يعرف لمين الضوء ده قبل ما ينام.",
       body: [
         "بندق ثعلب صغير، ساكن في آخر الغابة. في يوم، وهو راجع بيته، لقى برطمان زجاج فيه ضوء أصفر بيلفّ جوّاه.",
@@ -1643,7 +1695,7 @@ window.KB = {
       questions: ["ليه بندق قرر يرجّع البرطمان؟", "إيه أطول حاجة مشيت فيها عشان تساعد حد؟"]
     },
     {
-      id: "boat", title: "رحلة القارب الورقي", tag: "مغامرة", minutes: 5, age: "٤+", art: "boat",
+      id: "boat", title: "رحلة القارب الورقي", tag: "مغامرة", ageBand: "3-5", minutes: 5, age: "٤+", art: "boat",
       blurb: "قارب من ورقة بيوصل حاجة مهمة للضفة التانية، والرحلة بتعلّم الصبر.",
       body: [
         "أحمد طوى ورقة، وعمل قارب صغير. حطّ فيه وردة، وقال: «الوردة دي لبابا في الضفة التانية.»",
@@ -1655,7 +1707,7 @@ window.KB = {
       questions: ["إيه اللي ساعد القارب يكمّل؟", "إيه حاجة عملتها وطلعت أحلى لما استنيت؟"]
     },
     {
-      id: "garden", title: "الحديقة اللي بتتكلم", tag: "طبيعة", minutes: 8, age: "٥+", art: "garden",
+      id: "garden", title: "الحديقة اللي بتتكلم", tag: "طبيعة", ageBand: "6-8", minutes: 8, age: "٥+", art: "garden",
       blurb: "كل حاجة في الحديقة ليها صوت، والطفل بيتعلم يسمع قبل ما يتكلم.",
       body: [
         "نور قالت لجدتها: «الحديقة دي ساكتة.» جدتها ضحكت، وقالت: «اقعدي دقيقة واحدة بس، وسمعي.»",
@@ -1673,8 +1725,8 @@ window.KB = {
     { id: "coloring-2", title: "كتاب تلوين ٢ — بحر وسماء", kind: "coloring", tag: "تلوين", status: "ready", pages: 6, blurb: "سمك وقوارب وشمس، نفس المقاس ونفس سماكة الخط." },
     { id: "letters", title: "كتاب الحروف — من أ لـ ي", kind: "letters", tag: "حروف", status: "ready", pages: 8, blurb: "كل صفحة حرف كبير، وكلمة تبدأ بيه، وصورة تتلوّن." },
     { id: "numbers", title: "كتاب الأرقام — من ١ لـ ٢٠", kind: "numbers", tag: "أرقام", status: "ready", pages: 8, blurb: "الرقم كبير، وجنبه نقط تعدّها بإيدك." },
-    { id: "bedtime-1", title: "حكايات قبل النوم — الجزء الأول", kind: "story", tag: "قصص", status: "soon", pages: 8, blurb: "أربع قصص قصيرة من الموقع، في كتاب واحد للطباعة." },
-    { id: "bondoq-1", title: "مغامرات بندق", kind: "story", tag: "قصص", status: "soon", pages: 8, blurb: "بندق والضوء الصغير، وثلاث حكايات جديدة معاه." }
+    { id: "bedtime-1", title: "حكايات قبل النوم — الجزء الأول", kind: "story", tag: "قصص", status: "ready", pages: 8, blurb: "أربع قصص قصيرة من الموقع، في كتاب واحد للطباعة." },
+    { id: "bondoq-1", title: "مغامرات بندق", kind: "story", tag: "قصص", status: "ready", pages: 8, blurb: "بندق والضوء الصغير، وثلاث حكايات جديدة معاه." }
   ],
 
   games: [
@@ -1805,8 +1857,8 @@ window.KB = {
   }
 
   /* ---------- renderers ---------- */
-  function storyRows() {
-    return KB.stories.map(function (s) {
+  function storyRows(list) {
+    return (list || KB.stories).map(function (s) {
       return '<a class="row" href="#/story/' + s.id + '"><span class="row__dot" style="background:#12766B"></span>' +
         '<span class="row__body"><span class="row__title">' + esc(s.title) + '</span>' +
         '<span class="row__meta">' + esc(s.tag) + ' · ' + ar(s.minutes) + ' دقايق · من ' + esc(s.age) + ' سنين</span>' +
@@ -1866,9 +1918,99 @@ window.KB = {
     }).join("");
   }
 
+
+  /* ---------- story library with filters ---------- */
+  var LIB = { age: "all", genre: "all", q: "" };
+  var AGES = [["all", "كل الأعمار"], ["3-5", "٣–٥ سنين"], ["6-8", "٦–٨ سنين"], ["9-12", "٩–١٢ سنة"]];
+
+  function genres() {
+    var seen = {}, out = [["all", "كل الأنواع"]];
+    KB.stories.forEach(function (s) { if (!seen[s.tag]) { seen[s.tag] = 1; out.push([s.tag, s.tag]); } });
+    return out;
+  }
+
+  function libFiltered() {
+    return KB.stories.filter(function (s) {
+      if (LIB.age !== "all" && s.ageBand !== LIB.age) return false;
+      if (LIB.genre !== "all" && s.tag !== LIB.genre) return false;
+      if (LIB.q && (s.title + " " + s.blurb).indexOf(LIB.q) < 0) return false;
+      return true;
+    });
+  }
+
+  function libShell() {
+    var chips = function (list, key, on) {
+      return '<div class="chips" data-chips="' + key + '">' + list.map(function (p) {
+        return '<button type="button" class="chip' + (on === p[0] ? ' is-on' : '') + '" data-' + key + '="' + p[0] + '">' + p[1] + '</button>';
+      }).join("") + '</div>';
+    };
+    return '<div class="lib-bar">' + chips(AGES, "age", LIB.age) + chips(genres(), "genre", LIB.genre) +
+      '<input class="search" type="search" data-lib-search placeholder="دوّر على قصة بالاسم…" value="' + esc(LIB.q) + '" aria-label="بحث في القصص"></div>' +
+      '<p class="lib-count small" data-lib-count></p>' +
+      '<div class="rows" data-lib-rows></div>';
+  }
+
+  function libFill() {
+    var rows = q('[data-lib-rows]');
+    var count = q('[data-lib-count]');
+    var list = libFiltered();
+    if (rows) rows.innerHTML = list.length ? storyRows(list) : '<p class="lead">مفيش قصة بالفلتر ده. جرّب فلتر تاني.</p>';
+    if (count) count.textContent = list.length + " قصة";
+  }
+
+  function libBind() {
+    var bar = q('.lib-bar');
+    if (!bar || bar.dataset.bound === "1") return;
+    bar.dataset.bound = "1";
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-age],[data-genre]");
+      if (!b) return;
+      if (b.hasAttribute("data-age")) LIB.age = b.getAttribute("data-age");
+      if (b.hasAttribute("data-genre")) LIB.genre = b.getAttribute("data-genre");
+      Array.prototype.forEach.call(bar.querySelectorAll(".chip"), function (c) { c.classList.remove("is-on"); });
+      b.classList.add("is-on");
+      libFill();
+    });
+    var inp = bar.querySelector("[data-lib-search]");
+    if (inp) inp.addEventListener("input", function () { LIB.q = inp.value.trim(); libFill(); });
+  }
+
+  /* ---------- single book page ---------- */
+  function bookPage(id) {
+    var b = KB.books.filter(function (x) { return x.id === id; })[0];
+    if (!b) return '<p class="lead">الكتاب ده مش موجود.</p>';
+    var thumbs = "";
+    for (var i = 0; i < Math.min(3, b.pages); i++) thumbs += pageSvg(b, i);
+    return '<div class="book-hero"><div class="book-hero__cover">' + cover(b) + '</div>' +
+      '<div class="book-hero__info"><span class="book-tag">' + esc(b.tag) + '</span>' +
+      '<h1 class="page__title">' + esc(b.title) + '</h1>' +
+      '<p class="lead">' + esc(b.blurb) + '</p>' +
+      '<ul class="book-facts"><li>مقاس A4 للطباعة</li><li>' + ar(b.pages) + ' صفحات</li><li>مجاني، من غير حساب</li></ul>' +
+      '<p class="book__author">' + esc(AUTHOR) + '</p>' +
+      '<button class="btn" type="button" data-book="' + b.id + '">نزّل الكتاب PDF</button>' +
+      '</div></div>' +
+      '<h2 class="after__title" style="margin-top:40px">نموذج من جوّه</h2>' +
+      '<div class="pages-strip">' + thumbs + '</div>';
+  }
+
+  /* ---------- coloring sheets ---------- */
+  function coloringGrid() {
+    return KB.sheets.map(function (sh) {
+      return '<article class="sheet"><div class="sheet__art">' + pageSvg({ kind: "coloring", title: sh.title }, sh.shape) + '</div>' +
+        '<div class="sheet__body"><h3 class="sheet__title">' + esc(sh.title) + '</h3>' +
+        '<p class="small">ورقة A4 · خطوط سميكة · من غير نص</p>' +
+        '<button class="btn btn--sm" type="button" data-sheet="' + sh.shape + '" data-title="' + esc(sh.title) + '">نزّل الورقة PDF</button></div></article>';
+    }).join("");
+  }
+
   function renderView(name, arg) {
     if (name === "stories") {
-      var r = q('[data-render="stories"]'); if (r) r.innerHTML = storyRows();
+      var r = q('[data-render="stories"]');
+      if (r) { r.innerHTML = libShell(); libBind(); libFill(); }
+    } else if (name === "book") {
+      var bp = q('[data-render="book"]'); if (bp) bp.innerHTML = bookPage(arg);
+    } else if (name === "coloring") {
+      var cg = q('[data-render="coloring"]'); if (cg) cg.innerHTML = coloringGrid();
     } else if (name === "story") {
       var s = q('[data-render="story"]'); if (s) s.innerHTML = storyPage(arg);
     } else if (name === "topics") {
@@ -1879,6 +2021,20 @@ window.KB = {
       var b = q('[data-render="books"]'); if (b) b.innerHTML = bookCards();
     }
   }
+
+  /* coloring sheet -> single page PDF */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-sheet]");
+    if (!btn || !window.KB_PDF) return;
+    var shape = Number(btn.getAttribute("data-sheet"));
+    var title = btn.getAttribute("data-title") || "ورقة";
+    var wrap = document.createElement("div");
+    wrap.innerHTML = pageSvg({ kind: "coloring", title: title }, shape);
+    var label = btn.textContent;
+    btn.textContent = "بيتجهّز…";
+    window.KB_PDF([wrap.firstElementChild], "kawkab-abjad-" + shape + ".pdf");
+    setTimeout(function () { btn.textContent = label; }, 5000);
+  });
 
   /* one PDF button handler for every book */
   document.addEventListener("click", function (e) {
@@ -1916,6 +2072,8 @@ window.KB = {
     topics: "المواضيع — كوكب أبجد",
     games: "الألعاب — كوكب أبجد",
     count: "عدّ الفواكه — كوكب أبجد",
+    book: "كتاب — كوكب أبجد",
+    coloring: "أوراق تلوين — كوكب أبجد",
     parents: "لأولياء الأمور — كوكب أبجد",
     about: "عن كوكب أبجد",
     books: "الكتب — كوكب أبجد"
@@ -1931,6 +2089,8 @@ window.KB = {
     if (name === "story") key = "story";
     if (name === "topic") key = "topics";
     if (name === "games" && arg === "count") key = "count";
+    if (name === "book") key = "book";
+    if (name === "coloring") key = "coloring";
 
     var shown = null;
     views.forEach(function (v) {
