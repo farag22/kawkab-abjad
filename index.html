@@ -84,15 +84,8 @@ h4{font-size:18px;line-height:1.4}
 .section--tight{padding-block:var(--s8)}
 
 .lead{font-size:clamp(17px,1.35vw,20px);line-height:1.85;color:var(--ink-2);max-width:58ch}
-.small{font-size:14.5px;line-height:1.7;color:var(--ink-3)}
+.small{font-size:16px;line-height:1.75;color:var(--ink-3)}
 
-.eyebrow{
-  display:inline-flex;align-self:start;justify-self:start;align-items:center;gap:8px;
-  font-size:14px;font-weight:600;color:var(--teal-d);
-  background:var(--teal-l);border-radius:999px;padding:6px 14px;
-}
-.eyebrow--amber{color:var(--amber-d);background:var(--amber-l)}
-.eyebrow--coral{color:#A8431F;background:var(--coral-l)}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -138,7 +131,7 @@ h4{font-size:18px;line-height:1.4}
 }
 .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .brand__name{font-family:var(--font-display);font-weight:800;font-size:21px;line-height:1}
-.brand__tag{display:block;font-family:var(--font-body);font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:3px}
+.brand__tag{display:block;font-family:var(--font-body);font-weight:400;font-size:12px;color:var(--ink-3);margin-top:3px}
 
 .main-nav{display:none}
 .main-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
@@ -357,6 +350,18 @@ h4{font-size:18px;line-height:1.4}
   display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13.5px;color:#9FBEB9;
 }
 
+/* ---------- hero entrance (respects reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes artIn{from{opacity:0;transform:translateY(30px) scale(.955)}to{opacity:1;transform:none}}
+  @keyframes barIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hero__title{animation:heroIn .5s cubic-bezier(.2,.7,.3,1) both}
+  .hero__sub{animation:heroIn .5s cubic-bezier(.2,.7,.3,1) .06s both}
+  .hero__cta{animation:heroIn .5s cubic-bezier(.2,.7,.3,1) .12s both}
+  .hero__art{animation:artIn .8s cubic-bezier(.2,.7,.3,1) .08s both}
+  .trust__bar{animation:barIn .5s ease-out .42s both}
+}
+
 /* ---------- motion ---------- */
 .reveal{opacity:1;transform:none}
 .js .reveal{opacity:0;transform:translateY(14px)}
@@ -376,6 +381,9 @@ html{scroll-behavior:smooth}
   .quote--lead{grid-column:1 / -1}
 }
 @media (min-width:860px){
+  .section,.section--tight{padding-block:104px}
+  .featured__inner{padding-block:104px}
+  .download__inner{padding:104px 20px}
   .hero__inner{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:var(--s7);padding-block:var(--s6) var(--s7)}
   .hero__art{margin-inline:0 -30px}
   .topics{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(0,auto)}
@@ -514,7 +522,7 @@ html{scroll-behavior:smooth}
 <section class="hero" id="top">
   <div class="hero__inner">
     <div class="hero__copy">
-      <span class="eyebrow eyebrow--amber">مجاني · من غير إعلانات</span>
+      
       <h1 class="hero__title">خلّي الفضول<br><em>يفتح الطريق</em></h1>
       <p class="hero__sub">عالم مرسوم بيتعلّم فيه الطفل من غير ما يحس إنه بيدرس: قصص مصوّرة، ألعاب صغيرة، ومغامرة جديدة كل يوم — كلها بالعربي.</p>
       <div class="hero__cta">
@@ -524,7 +532,7 @@ html{scroll-behavior:smooth}
         </a>
         <a class="btn btn--ghost btn--lg" href="#stories">شوف القصص</a>
       </div>
-      <p class="hero__note">مش محتاج حساب عشان تتفرج. الحساب بس لحفظ التقدّم.</p>
+      <p class="hero__note">مجاني ومن غير إعلانات · مش محتاج حساب عشان تتفرج، الحساب بس لحفظ التقدّم.</p>
     </div>
 
     <div class="hero__art">
@@ -603,6 +611,7 @@ html{scroll-behavior:smooth}
           <ellipse cx="0" cy="52" rx="26" ry="6" fill="#0B4C46" opacity=".12"/>
           <path d="M-23 52 C-23 22 -14 8 0 8 C14 8 23 22 23 52 Z" fill="#DD6440"/>
           <path d="M6 52 C14 26 12 12 3 8 L0 8 C14 8 23 22 23 52 Z" fill="#B94E2C" opacity=".45"/>
+          <path d="M-23 52 C-23 24 -15 10 -2 8 C-11 14 -16 30 -17 52 Z" fill="#F07E58" opacity=".75"/>
           <path d="M-19 28 C-28 34 -30 44 -26 50" stroke="#DD6440" stroke-width="10" stroke-linecap="round"/>
           <path d="M19 28 C28 24 32 16 31 8" stroke="#DD6440" stroke-width="10" stroke-linecap="round"/>
           <rect x="-5" y="8" width="10" height="7" rx="3" fill="#E8BC93"/>
@@ -614,6 +623,7 @@ html{scroll-behavior:smooth}
           <ellipse cx="0" cy="50" rx="27" ry="6" fill="#0B4C46" opacity=".12"/>
           <path d="M-24 50 C-24 20 -15 6 0 6 C15 6 24 20 24 50 Z" fill="#12766B"/>
           <path d="M7 50 C15 24 13 10 3 6 L0 6 C15 6 24 20 24 50 Z" fill="#0B4C46" opacity=".4"/>
+          <path d="M-24 50 C-24 22 -16 8 -3 6 C-12 12 -17 28 -18 50 Z" fill="#2E9C8F" opacity=".7"/>
           <path d="M-20 26 C-29 32 -31 42 -27 48" stroke="#12766B" stroke-width="10" stroke-linecap="round"/>
           <rect x="-5" y="6" width="10" height="8" rx="3" fill="#E8BC93"/>
           <circle cx="0" cy="-6" r="18" fill="#241A14"/>
@@ -624,6 +634,7 @@ html{scroll-behavior:smooth}
           <ellipse cx="0" cy="52" rx="26" ry="6" fill="#0B4C46" opacity=".12"/>
           <path d="M-23 52 C-23 22 -14 8 0 8 C14 8 23 22 23 52 Z" fill="#F0A63C"/>
           <path d="M6 52 C14 26 12 12 3 8 L0 8 C14 8 23 22 23 52 Z" fill="#C97C15" opacity=".4"/>
+          <path d="M-23 52 C-23 24 -15 10 -2 8 C-11 14 -16 30 -17 52 Z" fill="#F7C172" opacity=".8"/>
           <path d="M-19 28 C-28 34 -30 44 -26 50" stroke="#F0A63C" stroke-width="10" stroke-linecap="round"/>
           <path d="M18 26 C26 20 30 12 29 4" stroke="#F0A63C" stroke-width="10" stroke-linecap="round"/>
           <rect x="-5" y="8" width="10" height="7" rx="3" fill="#C98F62"/>
@@ -634,6 +645,7 @@ html{scroll-behavior:smooth}
 
         <!-- mascot on a stack of books -->
         <g>
+          <ellipse cx="557" cy="416" rx="66" ry="9" fill="#15323F" opacity=".16" filter="url(#fSoft2)"/>
           <rect x="498" y="396" width="118" height="17" rx="4" fill="#DD6440"/>
           <rect x="498" y="396" width="118" height="6" rx="3" fill="#EF8A67"/>
           <rect x="506" y="388" width="102" height="9" rx="3" fill="#FFF3E2"/>
@@ -703,7 +715,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="head head--split">
       <div>
-        <span class="eyebrow">المواضيع</span>
+        
         <h2 class="head__title">استكشف حسب الموضوع</h2>
       </div>
       <p class="small" style="max-width:34ch">كل موضوع فيه قصص وألعاب بنفس المستوى، فمش لازم تختار بين المتعة والتعلّم.</p>
@@ -738,13 +750,13 @@ html{scroll-behavior:smooth}
       </a>
 
       <a class="topic reveal" href="#games">
-        <div class="topic__icon" style="background:#FDF0D8">
+        <div class="topic__icon">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <rect x="7" y="12" width="34" height="26" rx="6" fill="#FDF0D8" stroke="#15323F" stroke-width="1.8"/>
+            <rect x="7" y="12" width="34" height="26" rx="6" fill="#DCEFE9" stroke="#15323F" stroke-width="1.8"/>
             <path d="M24 12v26" stroke="#15323F" stroke-width="1.8"/>
-            <circle cx="15" cy="20" r="3" fill="#C97C15"/><circle cx="15" cy="29" r="3" fill="#C97C15"/>
-            <circle cx="33" cy="20" r="3" fill="#C97C15"/><circle cx="33" cy="29" r="3" fill="#C97C15"/>
-            <path d="M7 26h34" stroke="#C97C15" stroke-width="1.6"/>
+            <circle cx="15" cy="20" r="3" fill="#12766B"/><circle cx="15" cy="29" r="3" fill="#12766B"/>
+            <circle cx="33" cy="20" r="3" fill="#12766B"/><circle cx="33" cy="29" r="3" fill="#12766B"/>
+            <path d="M7 26h34" stroke="#12766B" stroke-width="1.6"/>
           </svg>
         </div>
         <div class="topic__body">
@@ -754,12 +766,12 @@ html{scroll-behavior:smooth}
       </a>
 
       <a class="topic reveal" href="#games">
-        <div class="topic__icon" style="background:#E4F1E2">
+        <div class="topic__icon">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <path d="M20 8h8v9l8 14a7 7 0 0 1-6 10H18a7 7 0 0 1-6-10l8-14z" fill="#E4F1E2" stroke="#15323F" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M20 8h8v9l8 14a7 7 0 0 1-6 10H18a7 7 0 0 1-6-10l8-14z" fill="#DCEFE9" stroke="#15323F" stroke-width="1.8" stroke-linejoin="round"/>
             <path d="M16 31h16" stroke="#15323F" stroke-width="1.8"/>
-            <path d="M17 35h14a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z" fill="#4C9A5E"/>
-            <circle cx="24" cy="14" r="2.2" fill="#4C9A5E"/>
+            <path d="M17 35h14a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z" fill="#12766B"/>
+            <circle cx="24" cy="14" r="2.2" fill="#12766B"/>
           </svg>
         </div>
         <div class="topic__body">
@@ -769,10 +781,10 @@ html{scroll-behavior:smooth}
       </a>
 
       <a class="topic reveal" href="#games">
-        <div class="topic__icon" style="background:#FBE3D9">
+        <div class="topic__icon">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <path d="M18 34l16-16a5 5 0 0 0-7-7L11 27a9 9 0 0 0 0 13 9 9 0 0 0 7-6z" fill="#FBE3D9" stroke="#15323F" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M27 13l6 6" stroke="#DD6440" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 34l16-16a5 5 0 0 0-7-7L11 27a9 9 0 0 0 0 13 9 9 0 0 0 7-6z" fill="#DCEFE9" stroke="#15323F" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M27 13l6 6" stroke="#12766B" stroke-width="2.4" stroke-linecap="round"/>
             <path d="M9 12c3-3 7-3 9-1" stroke="#15323F" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
@@ -783,7 +795,7 @@ html{scroll-behavior:smooth}
       </a>
 
       <a class="topic reveal" href="#games">
-        <div class="topic__icon" style="background:#DCEFE9">
+        <div class="topic__icon">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <ellipse cx="20" cy="30" rx="9" ry="11" fill="#DCEFE9" stroke="#15323F" stroke-width="1.8"/>
             <circle cx="20" cy="18" r="7" fill="#DCEFE9" stroke="#15323F" stroke-width="1.8"/>
@@ -799,11 +811,11 @@ html{scroll-behavior:smooth}
       </a>
 
       <a class="topic topic--wide reveal" href="#parents">
-        <div class="topic__icon" style="background:#fff">
+        <div class="topic__icon">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <path d="M14 18a10 10 0 0 1 20 0v14a6 6 0 0 1-6 6h-4" stroke="#15323F" stroke-width="1.8" stroke-linecap="round"/>
-            <rect x="11" y="16" width="6" height="10" rx="3" fill="#C97C15"/>
-            <rect x="31" y="16" width="6" height="10" rx="3" fill="#C97C15"/>
+            <rect x="11" y="16" width="6" height="10" rx="3" fill="#12766B"/>
+            <rect x="31" y="16" width="6" height="10" rx="3" fill="#12766B"/>
             <path d="M20 26h8" stroke="#15323F" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
@@ -821,7 +833,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="head rail-head">
       <div>
-        <span class="eyebrow eyebrow--coral">قصص مصوّرة</span>
+        
         <h2 class="head__title">حكايات تفتح قبل النوم</h2>
       </div>
       <div class="rail-nav">
@@ -978,7 +990,7 @@ html{scroll-behavior:smooth}
 <section class="section" id="games">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow eyebrow--amber">ألعاب وأنشطة</span>
+      
       <h2 class="head__title">هنا اللعب شغل جدّ</h2>
       <p class="lead">كل لعبة بين ٣ و٨ دقايق، وفي آخرها حاجة الطفل عملها بإيده — رسمة، صوت، أو حكاية خلّصها.</p>
     </div>
@@ -987,11 +999,11 @@ html{scroll-behavior:smooth}
       <a class="game reveal" href="#download">
         <div class="game__art">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <circle cx="18" cy="28" r="11" fill="#DD6440"/>
-            <path d="M18 17 q0 -6 3 -8" stroke="#4C9A5E" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M21 12 q7 -2 8 4 q-6 3 -8 -4z" fill="#4C9A5E"/>
-            <circle cx="34" cy="34" r="7" fill="#F0A63C"/>
-            <path d="M34 27 q1 -4 4 -5" stroke="#4C9A5E" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18" cy="28" r="11" fill="#12766B"/>
+            <path d="M18 17 q0 -6 3 -8" stroke="#12766B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M21 12 q7 -2 8 4 q-6 3 -8 -4z" fill="#12766B"/>
+            <circle cx="34" cy="34" r="7" fill="#12766B"/>
+            <path d="M34 27 q1 -4 4 -5" stroke="#12766B" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
@@ -1008,8 +1020,8 @@ html{scroll-behavior:smooth}
         <div class="game__art">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <rect x="7" y="9" width="15" height="13" rx="3" fill="#DCEFE9" stroke="#15323F" stroke-width="1.7"/>
-            <rect x="26" y="9" width="15" height="13" rx="3" fill="#FDF0D8" stroke="#15323F" stroke-width="1.7"/>
-            <rect x="7" y="26" width="15" height="13" rx="3" fill="#FBE3D9" stroke="#15323F" stroke-width="1.7"/>
+            <rect x="26" y="9" width="15" height="13" rx="3" fill="#DCEFE9" stroke="#15323F" stroke-width="1.7"/>
+            <rect x="7" y="26" width="15" height="13" rx="3" fill="#DCEFE9" stroke="#15323F" stroke-width="1.7"/>
             <path d="M30 33h7M33.5 29.5v7" stroke="#12766B" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </div>
@@ -1026,8 +1038,8 @@ html{scroll-behavior:smooth}
       <a class="game reveal" href="#download">
         <div class="game__art">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <path d="M24 12c5-5 13-4 15 2 3 9-6 20-15 24-9-4-18-15-15-24 2-6 10-7 15-2z" fill="#FBE3D9" stroke="#15323F" stroke-width="1.7" stroke-linejoin="round"/>
-            <circle cx="19" cy="21" r="3" fill="#DD6440"/><circle cx="29" cy="21" r="3" fill="#F0A63C"/>
+            <path d="M24 12c5-5 13-4 15 2 3 9-6 20-15 24-9-4-18-15-15-24 2-6 10-7 15-2z" fill="#DCEFE9" stroke="#15323F" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="19" cy="21" r="3" fill="#12766B"/><circle cx="29" cy="21" r="3" fill="#12766B"/>
             <circle cx="24" cy="30" r="3" fill="#12766B"/>
           </svg>
         </div>
@@ -1093,6 +1105,8 @@ html{scroll-behavior:smooth}
           <ellipse cx="-18" cy="8" rx="86" ry="12" fill="#5FC9B4" opacity=".7"/>
           <g>
             <rect x="-30" y="-52" width="60" height="60" rx="4" fill="#FFF3E2"/>
+            <rect x="14" y="-52" width="16" height="60" rx="3" fill="#E4D2B4"/>
+            <rect x="-30" y="-52" width="7" height="60" fill="#FFFCF6"/>
             <path d="M-38 -52 L0 -84 L38 -52 z" fill="#DD6440"/>
             <rect x="-10" y="-26" width="20" height="34" rx="3" fill="#8A5C37"/>
             <rect x="-24" y="-44" width="10" height="10" rx="2" fill="#F0A63C"/>
@@ -1123,7 +1137,7 @@ html{scroll-behavior:smooth}
 <section class="section" id="parents">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">لأولياء الأمور</span>
+      
       <h2 class="head__title">قبل ما تسيب الطفل لوحده</h2>
       <p class="lead">مفيش إعلانات، مفيش روابط خارجية جوّه المحتوى، ومفيش شراء من غير كلمة سر ولي الأمر. التقدّم بيتحفظ عشان تكمّلوا من نفس المكان.</p>
     </div>
@@ -1164,7 +1178,7 @@ html{scroll-behavior:smooth}
 <section class="download" id="download">
   <div class="download__inner">
     <div>
-      <span class="eyebrow eyebrow--amber">التطبيق</span>
+      
       <h2 style="margin-top:12px">خد كوكب أبجد معاك</h2>
       <p class="lead" style="margin-top:16px">القصص بتنزل على الجهاز، فبتشتغل في العربية والطريق من غير إنترنت. الحساب بيحفظ التقدّم على كل الأجهزة.</p>
       <div class="stores">
