@@ -1720,7 +1720,14 @@ window.KB = {
     story: ["#173A56", "#0F2B41"]
   };
   var MOTIF = {
-    coloring: '<g fill="none" stroke="#FFFDF8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">'
+    'coloring-2': '<g fill="none" stroke="#FFFDF8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">'
+      + '<circle cx="104" cy="78" r="26"/><path d="M104 40 v-12 M104 116 v12 M66 78 h-12 M142 78 h12 M76 50 l-9-9 M132 106 l9 9 M132 50 l9-9 M76 106 l-9 9"/>'
+      + '<path d="M168 300 h120 l-18 24 h-84 z"/><path d="M228 300 v-96"/><path d="M232 206 l56 66 h-56 z"/>'
+      + '<path d="M56 246 q18-14 36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>'
+      + '<path d="M56 330 q18-14 36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>'
+      + '</g>'
+
+    'coloring-1': '<g fill="none" stroke="#FFFDF8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">'
       + '<path d="M70 292 h260"/>'
       + '<path d="M110 292 v-86 l55-46 55 46 v86 z"/><path d="M148 292 v-52 h34 v52"/>'
       + '<path d="M300 292 v-64"/><circle cx="300" cy="196" r="36"/><circle cx="300" cy="196" r="13"/>'
@@ -1742,7 +1749,7 @@ window.KB = {
       '<rect width="400" height="560" fill="' + p[0] + '"/>' +
       '<rect x="14" y="14" width="372" height="532" rx="18" fill="none" stroke="#FFFDF8" stroke-width="3" opacity=".35"/>' +
       '<rect x="0" y="0" width="400" height="330" fill="' + p[1] + '"/>' +
-      MOTIF[b.kind] +
+      MOTIF[b.id] || MOTIF[b.kind] +
       '<text x="200" y="400" text-anchor="middle" font-family="Baloo Bhaijaan 2, Cairo, sans-serif" font-size="30" font-weight="700" fill="#FFFDF8">' + esc(b.tag) + '</text>' +
       '<text x="200" y="452" text-anchor="middle" font-family="Baloo Bhaijaan 2, Cairo, sans-serif" font-size="26" font-weight="700" fill="#FFFDF8">' + esc(b.title) + '</text>' +
       '<text x="200" y="508" text-anchor="middle" font-family="Cairo, sans-serif" font-size="17" fill="#FFFDF8" opacity=".85">' + esc(AUTHOR) + '</text>' +
